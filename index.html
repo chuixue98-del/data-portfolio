@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yiran Zhang · Analytics Engineer</title>
-<meta name="description" content="Yiran Zhang, Analytics Engineer. Power BI semantic models on many data sources, data quality automation and KPI design.">
+<meta name="description" content="Yiran Zhang, Analytics Engineer. Data quality checks, master data and clean data models from many sources, delivered to Power BI and business teams.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -59,18 +59,18 @@
   /* CV viewer */
   .cv-view[hidden] { display: none; }
   .cv-view { position: fixed; inset: 0; z-index: 20; overflow: auto; padding: 24px 16px; background: rgba(20, 33, 46, .72); }
-  .cv-bar { max-width: 820px; margin: 0 auto 12px; display: flex; justify-content: flex-end; gap: 10px; }
+  .cv-bar { max-width: 842px; margin: 0 auto 12px; display: flex; justify-content: flex-end; gap: 10px; }
   .cv-bar button { padding: 9px 16px; border: 0; border-radius: 999px; background: var(--paper); color: var(--ink); font: 500 14.5px var(--sans); cursor: pointer; }
   .cv-bar a { padding: 9px 16px; border-radius: 999px; background: var(--accent); color: #fff; font: 500 14.5px var(--sans); text-decoration: none; }
-  .cv-view img { display: block; width: 100%; max-width: 820px; height: auto; margin: 0 auto; border-radius: 6px; background: #fff; }
+  .cv-view iframe { display: block; width: 100%; max-width: 842px; aspect-ratio: 842 / 1171; margin: 0 auto; border: 0; border-radius: 6px; background: #e9ecee; }
 
   /* Email notice */
   .notice[hidden] { display: none; }
   .notice { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 30; max-width: calc(100vw - 32px); padding: 11px 18px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 14.5px; font-weight: 500; user-select: text; text-align: center; }
 
   /* Overview */
-  .cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 36px; }
-  .pcard { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 18px; min-height: 300px; text-decoration: none; transition: transform .18s, border-color .18s; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
+  .pcard { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 18px; min-height: 250px; text-decoration: none; transition: transform .18s, border-color .18s; }
   .pcard:hover { transform: translateY(-4px); border-color: var(--accent); }
   .pcard .big { font: 400 44px/1 var(--serif); color: var(--accent); letter-spacing: -.02em; margin: 18px 0 2px; }
   .pcard .unit { font-size: 13.5px; color: var(--ink-3); }
@@ -227,9 +227,9 @@
 <section class="slide" id="home" data-view="home">
   <div class="inner hero-grid">
     <div>
-      <div class="label">Analytics Engineer · Power BI · Data Quality</div>
+      <div class="label">Analytics Engineer · Data Quality · Data Modelling</div>
       <h1>Yiran Zhang</h1>
-      <p class="tagline">I bring data from many sources into <em>one model</em>, then build dashboards people <em>trust</em>.</p>
+      <p class="tagline">I turn messy data from many sources into <em>clean, tested data</em> that teams and dashboards can <em>trust</em>.</p>
       <div class="btns">
         <a class="btn solid" href="#projects">See projects</a>
         <a class="btn" href="#intro">About me</a>
@@ -249,39 +249,46 @@
 <section class="slide" id="projects" data-view="home">
   <div class="inner">
     <div class="kicker">Projects</div>
-    <h2>Many sources, one trusted view.</h2>
+    <h2>From raw sources to trusted data.</h2>
     <p class="say">Choose a project to see the problem, my role and the result.</p>
     <div class="cards">
-      <a class="pcard" href="#coman">
+      <a class="pcard" href="#automation">
         <span class="label">P_01</span>
-        <div class="big">20+</div><div class="unit">data sources in one Power BI model</div>
-        <h3>Co-manufacturer dashboard</h3>
-        <p>One dashboard and one factory ID for 150+ manufacturing partners.</p>
+        <div class="big">~18,000</div><div class="unit">rows cleaned and checked every month</div>
+        <h3>Data quality automation</h3>
+        <p>Python and Power Automate checks turn source errors into a fix list for data owners.</p>
         <span class="go">View project →</span>
       </a>
-      <a class="pcard" href="#automation">
+      <a class="pcard" href="#master">
         <span class="label">P_02</span>
-        <div class="big">4</div><div class="unit">repeatable data workflows</div>
-        <h3>Data quality automation</h3>
-        <p>Power Automate and Python turn errors into a fix list.</p>
+        <div class="big">~1,000</div><div class="unit">factory records cleaned</div>
+        <h3>Factory master data</h3>
+        <p>One factory ID for 200+ vendor IDs, from Snowflake to Veeva as the single source of truth.</p>
         <span class="go">View project →</span>
       </a>
       <a class="pcard" href="#qos">
         <span class="label">P_03</span>
-        <div class="big">14 → 1</div><div class="unit">KPIs to one score</div>
+        <div class="big">14 → 1</div><div class="unit">KPI definitions agreed into one score</div>
         <h3>Quality One Score</h3>
-        <p>One global score from about 10 data sources.</p>
+        <p>Scoring rules agreed with about 20 KPI owners, built on about 10 data sources.</p>
         <span class="go">View project →</span>
       </a>
       <a class="pcard" href="#ssot">
         <span class="label">P_04</span>
         <div class="big">187</div><div class="unit">attributes documented by the project</div>
         <h3>Complaint data dictionary</h3>
-        <p>I helped document what complaint data means.</p>
+        <p>I helped document what complaint data means, where it comes from and which rules apply.</p>
+        <span class="go">View project →</span>
+      </a>
+      <a class="pcard" href="#coman">
+        <span class="label">P_05</span>
+        <div class="big">20+</div><div class="unit">data sources in one Power BI model</div>
+        <h3>Co-manufacturer dashboard</h3>
+        <p>One model and dashboard that six regions read the same way.</p>
         <span class="go">View project →</span>
       </a>
       <a class="pcard" href="#support">
-        <span class="label">P_05</span>
+        <span class="label">P_06</span>
         <div class="big">2</div><div class="unit">self-help routes for users</div>
         <h3>User support &amp; AI</h3>
         <p>A tutorial video, a Copilot agent and AI agent testing.</p>
@@ -297,7 +304,7 @@
       <div class="kicker">About me</div>
       <h2>I connect the business and the data.</h2>
       <p class="bio">I build the layer between raw data and decisions: clean, tested data models and Power BI semantic models that business teams can trust.</p>
-      <p class="bio">As a Data &amp; BI Analyst at Danone in the Netherlands, I own the model behind the quality dashboard for 150+ manufacturing partners in six regions, built from 20+ sources and kept in Git.</p>
+      <p class="bio">As a Data &amp; BI Analyst at Danone in the Netherlands, I own the data behind quality reporting for 150+ manufacturing partners in six regions: the quality checks, the factory master data and the model built from 20+ sources, kept in Git.</p>
       <p class="bio">Before Danone, I worked on supplier master data and Power BI KPI dashboards at the IAEA, a United Nations agency, and on market research as a part-time analyst at Boston Consulting Group.</p>
       <p class="bio">My background in international relations helps me work with teams across regions and functions.</p>
       <p class="bio muted">English · Chinese</p>
@@ -305,23 +312,23 @@
     <div class="panel">
       <div class="kicker">Expertise</div>
       <dl class="skills">
-        <div><dt>Modelling &amp; BI</dt><dd>Power BI semantic models: DAX, Power Query, star schema, PBIP</dd></div>
         <div><dt>Data</dt><dd>SQL, Python (pandas), Snowflake, dbt</dd></div>
-        <div><dt>Engineering practice</dt><dd>Git, unit tests, data tests, documentation and lineage</dd></div>
-        <div><dt>Automation</dt><dd>Power Automate, Office Scripts, SharePoint</dd></div>
         <div><dt>Data quality &amp; source systems</dt><dd>Quality rules, master data; SAP, Salesforce, Veeva</dd></div>
-        <div><dt>Adoption &amp; AI</dt><dd>Tutorial videos, Copilot agents, AI agent testing, working with KPI owners and IT</dd></div>
+        <div><dt>Engineering practice</dt><dd>Git, unit tests, data tests, documentation and lineage</dd></div>
+        <div><dt>Modelling &amp; BI</dt><dd>Star schema, Power BI semantic models, DAX, Power Query, PBIP</dd></div>
+        <div><dt>Automation</dt><dd>Power Automate, Office Scripts, SharePoint</dd></div>
+        <div><dt>Working with people &amp; AI</dt><dd>Agreeing definitions with KPI owners and IT, tutorial videos, Copilot agents, AI agent testing</dd></div>
       </dl>
     </div>
   </div>
 </section>
 
-<!-- P_01 -->
-<section class="slide" id="coman" data-view="p1">
+<!-- P_05 -->
+<section class="slide" id="coman" data-view="dash">
   <div class="inner pgrid">
     <div>
-      <nav class="topnav"><a class="back" href="#projects">← All projects</a><span class="tabs"><a class="on" href="#coman">Dashboard</a><a href="#inuse">In use</a><a href="#master">Master data</a></span></nav>
-      <div class="label"><b>P_01</b> · Dashboard</div>
+      <nav class="topnav"><a class="back" href="#projects">← All projects</a><span class="tabs"><a class="on" href="#coman">Dashboard</a><a href="#inuse">In use</a></span></nav>
+      <div class="label"><b>P_05</b> · Dashboard</div>
       <h2>One dashboard instead of many spreadsheets.</h2>
       <dl class="brief">
         <div><dt>Problem</dt><dd>Quality data for manufacturing partners sat in 20+ files and systems. Teams used different definitions and spent their time aligning numbers.</dd></div>
@@ -348,10 +355,10 @@
   </div>
 </section>
 
-<section class="slide" id="inuse" data-view="p1">
+<section class="slide" id="inuse" data-view="dash">
   <div class="inner">
-    <nav class="topnav"><a class="back" href="#projects">← All projects</a><span class="tabs"><a href="#coman">Dashboard</a><a class="on" href="#inuse">In use</a><a href="#master">Master data</a></span></nav>
-    <div class="label"><b>P_01</b> · In use</div>
+    <nav class="topnav"><a class="back" href="#projects">← All projects</a><span class="tabs"><a href="#coman">Dashboard</a><a class="on" href="#inuse">In use</a></span></nav>
+    <div class="label"><b>P_05</b> · In use</div>
     <h2>Built so people find answers in two clicks.</h2>
     <p class="say">Hover for detail, drill through to the records, and move between views with buttons instead of tabs.</p>
     <div class="duo">
@@ -367,11 +374,12 @@
   </div>
 </section>
 
-<section class="slide" id="master" data-view="p1">
+<!-- P_02 -->
+<section class="slide" id="master" data-view="md">
   <div class="inner pgrid">
     <div>
-      <nav class="topnav"><a class="back" href="#projects">← All projects</a><span class="tabs"><a href="#coman">Dashboard</a><a href="#inuse">In use</a><a class="on" href="#master">Master data</a></span></nav>
-      <div class="label"><b>P_01</b> · Master data</div>
+      <nav class="topnav"><a class="back" href="#projects">← All projects</a></nav>
+      <div class="label"><b>P_02</b> · Master data</div>
       <h2>One factory ID that every team uses.</h2>
       <dl class="brief">
         <div><dt>Problem</dt><dd>Nearly 1,000 factory records in Veeva were wrong or incomplete, and one factory could have several vendor IDs.</dd></div>
@@ -402,12 +410,12 @@
   </div>
 </section>
 
-<!-- P_02 -->
-<section class="slide" id="automation" data-view="p2">
+<!-- P_01 -->
+<section class="slide" id="automation" data-view="dq">
   <div class="inner pgrid">
     <div>
       <nav class="topnav"><a class="back" href="#projects">← All projects</a></nav>
-      <div class="label"><b>P_02</b> · Automation</div>
+      <div class="label"><b>P_01</b> · Data quality</div>
       <h2>From manual checks to repeatable workflows.</h2>
       <dl class="brief">
         <div><dt>Problem</dt><dd>Errors were found by hand, late, or not at all: blank quantities, wrong units, missing monthly reports, factories added without notice.</dd></div>
@@ -500,12 +508,12 @@
   </div>
 </section>
 
-<!-- P_05 -->
-<section class="slide" id="support" data-view="p5">
+<!-- P_06 -->
+<section class="slide" id="support" data-view="ai">
   <div class="inner pgrid">
     <div>
       <nav class="topnav"><a class="back" href="#projects">← All projects</a></nav>
-      <div class="label"><b>P_05</b> · Adoption</div>
+      <div class="label"><b>P_06</b> · Adoption</div>
       <h2>Helping people find answers themselves.</h2>
       <dl class="brief">
         <div><dt>Problem</dt><dd>People ask the same dashboard questions, and the answers sit across several documents.</dd></div>
@@ -701,11 +709,11 @@
 </script>
 <div class="cv-view" id="cvView" role="dialog" aria-label="CV" hidden>
   <div class="cv-bar"><a href="CV_Yiran%20Zhang.pdf" download>Download PDF</a><button type="button" id="cvClose">Close</button></div>
-  <img alt="CV of Yiran Zhang" src="images/cv.png" loading="lazy">
+  <iframe src="cv.html" title="CV of Yiran Zhang" loading="lazy"></iframe>
 </div>
 <script>
 (function () {
-  // Show the CV inside the page; the PDF is one click away.
+  // Show the CV (cv.html) inside the page; the PDF is one click away.
   var view = document.getElementById('cvView');
   function close() { view.hidden = true; }
   Array.prototype.forEach.call(document.querySelectorAll('[data-cv]'), function (a) {
