@@ -48,15 +48,16 @@
   .langs p { margin: 0 0 1.2mm; font-size: 11pt; color: var(--ink-2); }
 
   /* Main column */
-  .main { position: absolute; left: 87mm; right: 8mm; top: 48mm; }
+  .main { position: absolute; left: 87mm; right: 8mm; top: 46.5mm; }
+  .main h2 { margin-bottom: 2.4mm; }
   .main h2.about { text-transform: none; letter-spacing: .01em; font-size: 15pt; }
-  .about-text { margin: 0; font-size: 9.6pt; line-height: 1.5; color: var(--ink-2); text-align: justify; }
-  .main section + section { margin-top: 7mm; }
-  .job { margin-bottom: 4.5mm; }
+  .about-text { margin: 0; font-size: 9.6pt; line-height: 1.45; color: var(--ink-2); text-align: justify; }
+  .main section + section { margin-top: 3.6mm; }
+  .job { margin-bottom: 3.2mm; }
   .when, .org { font-size: 9.4pt; letter-spacing: .04em; color: var(--ink-3); line-height: 1.45; }
   .title { font-size: 11.4pt; color: var(--ink); margin: .6mm 0 1mm; }
   .job ul { margin: 0; padding-left: 4.5mm; }
-  .job li { font-size: 8.9pt; line-height: 1.5; color: var(--ink-2); margin-bottom: 1mm; }
+  .job li { font-size: 8.9pt; line-height: 1.42; color: var(--ink-2); margin-bottom: .6mm; }
 </style>
 </head>
 <body>
@@ -110,7 +111,7 @@
   <main class="main">
     <section>
       <h2 class="about">About Me</h2>
-      <p class="about-text">Analytics engineer who turns messy data from many sources into clean, tested data that business teams can trust. At Danone I own the data behind quality reporting for 150+ manufacturing partners in six regions: automated quality checks, factory master data and a model built from 20+ sources, kept in Git. I agree definitions with business owners first, then make them repeatable in code.</p>
+      <p class="about-text">Analytics engineer who turns messy data from many sources into clean, tested data that business teams can trust. At Danone I own the data behind quality reporting for 150+ manufacturing partners in six regions. I agree definitions with business owners first, then make them repeatable in code.</p>
     </section>
 
     <section>
@@ -148,6 +149,17 @@
         </ul>
       </div>
     </section>
+
+    <section>
+      <h2>Projects</h2>
+      <div class="job">
+        <div class="title">Shipping analytics (dbt)</div>
+        <div class="org">github.com/chuixue98-del/data-portfolio</div>
+        <ul>
+          <li>Python ELT into DuckDB; dbt staging, SCD2 snapshot and marts that tell Customer Success which merchants need a call, with 28 dbt tests run in CI.</li>
+        </ul>
+      </div>
+    </section>
   </main>
 
 </div>
@@ -156,6 +168,9 @@
   (function () {
     function fit() { var w = window.innerWidth, full = 842; document.body.style.zoom = w < full ? w / full : ''; }
     fit(); addEventListener('resize', fit);
+    // Never shrink when printing or saving as PDF
+    addEventListener('beforeprint', function () { document.body.style.zoom = ''; });
+    addEventListener('afterprint', fit);
   })();
 </script>
 </body>
