@@ -5,6 +5,8 @@
 | File or folder | What it is |
 |---|---|
 | `index.html` | The portfolio website |
-| `CV_Yiran Zhang.pdf` | My CV (opens from the website) |
-| `images/` | Screen recordings (made-up data) and the CV image shown on the website |
+| `cv.html` | My CV as a web page (opens from the website) |
+| `CV_Yiran Zhang.pdf` | The same CV as a PDF, exported from `cv.html` |
+| `images/` | Screen recordings (made-up data) |
 | [`data-quality-automation/`](data-quality-automation) | Code for project P_01: three workflows that find data errors, with made-up sample data |
+| [`shipping-analytics/`](shipping-analytics) | Project P_07: raw shipping data in, a tested merchant health table out, with Python and dbt (made-up data) |

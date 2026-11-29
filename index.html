@@ -294,6 +294,13 @@
         <p>A tutorial video, a Copilot agent and AI agent testing.</p>
         <span class="go">View project →</span>
       </a>
+      <a class="pcard" href="#shipping">
+        <span class="label">P_07</span>
+        <div class="big">200</div><div class="unit">merchants scored for Customer Success</div>
+        <h3>Shipping analytics (dbt)</h3>
+        <p>Raw shipping data in, a tested merchant health table out, built with Python and dbt.</p>
+        <span class="go">View project →</span>
+      </a>
     </div>
   </div>
 </section>
@@ -527,6 +534,42 @@
       <div class="link"><div class="who">Knowledge</div><div class="what"><span class="pill">5 project documents</span><span class="pill">2 toolkits</span></div></div>
       <div class="link"><div class="who">Testing</div><div class="what"><span class="pill flag">Compare with sources</span><span class="pill flag">Questions it cannot answer</span></div></div>
       <div class="link"><div class="who">For D&amp;A</div><div class="what"><span class="pill key">Complaint data agent</span><span class="pill">Databricks</span><span class="pill flag">Result testing</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- P_07 -->
+<section class="slide" id="shipping" data-view="ship">
+  <div class="inner pgrid">
+    <div>
+      <nav class="topnav"><a class="back" href="#projects">← All projects</a></nav>
+      <div class="label"><b>P_07</b> · Analytics engineering</div>
+      <h2>Which merchants need a call, and why?</h2>
+      <dl class="brief">
+        <div><dt>Question</dt><dd>Which merchants ship less, or get a bad delivery experience? An account manager should see a status and a reason, without digging through tracking events.</dd></div>
+        <div><dt>What it does</dt><dd>Python loads raw shipping files into DuckDB. dbt cleans them, keeps each merchant's history with a snapshot, and builds one merchant health table.</dd></div>
+        <div><dt>Result</dt><dd>32 of 200 merchants flagged. 11 of the 18 at-risk merchants share one cause: one carrier at 79% on time against 94% overall. One carrier conversation instead of 11 calls.</dd></div>
+        <div><dt>Choices</dt><dd>DuckDB so anyone can run it after cloning; raw data loaded as text so loading never fails; types and checks in staging, where problems are visible and testable. All data is made up.</dd></div>
+      </dl>
+      <div class="stats">
+        <div class="stat"><b>~32k</b><span>shipments</span></div>
+        <div class="stat"><b>~124k</b><span>tracking events</span></div>
+        <div class="stat"><b>28</b><span>dbt data tests</span></div>
+      </div>
+      <a class="ilink" href="https://github.com/chuixue98-del/data-portfolio/tree/main/shipping-analytics" target="_blank" rel="noopener">See the code on GitHub →</a>
+    </div>
+    <div class="panel chain">
+      <div class="group-head">From raw files to a health status</div>
+      <div class="link"><div class="who">Sources</div><div class="what"><span class="pill">Shipments</span><span class="pill">Tracking events</span><span class="pill">Merchant exports</span><span class="pill">Carriers</span></div></div>
+      <div class="link"><div class="who">Load · Python</div><div class="what"><span class="pill">Raw layer, all text</span><span class="pill">Daily files loaded once</span></div></div>
+      <div class="link"><div class="who">Staging · dbt</div><div class="what"><span class="pill">Cast types</span><span class="pill flag">Remove duplicates</span><span class="pill flag">Flag bad weights</span></div></div>
+      <div class="link"><div class="who">History</div><div class="what"><span class="pill">Snapshot · SCD type 2</span></div></div>
+      <div class="link"><div class="who">Marts</div><div class="what"><span class="pill">fct_shipments</span><span class="pill">dim_merchants</span><span class="pill key">mart_merchant_health</span></div></div>
+      <div class="link"><div class="who">Status</div><div class="what"><span class="pill band good">healthy</span><span class="pill band mid">watch</span><span class="pill band bad">at risk</span><span class="pill band bad">churned</span></div></div>
+      <div class="checks">
+        <div class="label">Checked on every pull request (CI)</div>
+        <div class="what"><span class="pill">dbt tests</span><span class="pill">pytest</span><span class="pill">Source freshness</span><span class="pill">Lint</span></div>
+      </div>
     </div>
   </div>
 </section>
